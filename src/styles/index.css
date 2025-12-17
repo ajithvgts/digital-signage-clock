@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap");
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Technology";
+  src: url("/fonts/technology/Technology.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Orbitron", sans-serif;
+  --font-timer: "Technology", monospace;
+}
+
+.font-timer {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+  letter-spacing: 0.05em;
+}
+
+.timer-seconds {
+  position: relative;
+}
+
+.timer-seconds::after {
+  content: attr(data-seconds);
+  position: absolute;
+  bottom: 2em;
+  left: 100%;
+  font-size: 0.2em;
+  margin-left: 0.2em;
+  opacity: 0.6;
+}
